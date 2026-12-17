@@ -7,7 +7,7 @@
 > Ce dépôt contient la partie ouverte : la méthode, le code qui transforme un tracé et une journée en variables, la
 > formule du score, le site et une courte étude. Le modèle entraîné et ses données n'y sont pas.
 
-*English version: [README.md](README.md). Nom provisoire.*
+*English version: [README.md](README.md).*
 
 **Un indice de performance pour le trail, façon UTMB Index, pour n'importe quelle sortie : course ou entraînement.**
 
@@ -87,4 +87,4 @@ organisateur ; « façon UTMB Index » décrit l'échelle, pas un partenariat.
 
 ## Licence
 
-À choisir avant de rendre le dépôt public.
+GNU Affero General Public License v3.0 ou ultérieure (AGPL-3.0-or-later), voir [LICENSE](LICENSE). Si vous faites tourner une version modifiée en service public, vous devez en partager le code.

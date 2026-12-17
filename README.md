@@ -7,7 +7,7 @@
 > This repository holds the open part: the method, the code that turns a track and a day into variables, the score
 > formula, the site, and a small study. The trained model and its data are not here.
 
-*Version française : [LISEZMOI.md](LISEZMOI.md). Provisional name.*
+*Version française : [LISEZMOI.md](LISEZMOI.md).*
 
 **A performance index for trail runs, in the style of the UTMB Index, for any run: race or training.**
 
