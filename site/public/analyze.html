@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-titre>Analyze a run</title>
+<meta name="description" content="Drop a trail run (GPX, FIT, TCX) and get your performance index, scored against the course and the weather of that day.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F2EC">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/assets/site.css?v=zoom0212">
+<link rel="stylesheet" href="/assets/exigence.css?v=demand_0912">
+<link rel="stylesheet" href="/assets/cascade.css?v=waterfall_1112">
+<script src="/assets/pincement.js?v=zoom0212"></script>
+<script src="/assets/mouvement.js?v=retouches0212"></script>
+<script src="/assets/visite.js?v=lien_0912" defer></script>
+</head>
+<body class="page-analyse">
+<a class="evitement" href="#app">Skip to content</a>
+<header class="entete">
+  <div class="cadre entete-cadre">
+    <a class="marque" href="/"><img src="/logo.svg" alt="IndexTrail" width="121" height="24"></a>
+    <nav aria-label="Pages">
+      <a class="nav-texte" href="/connectors">Connectors</a>
+      <a class="nav-texte" href="/method">Method</a>
+      <a class="cta" href="/analyze" aria-current="page">Analyze<span class="cta-plus">&nbsp;my run</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="cadre">
+  <section id="accueil" class="an-accueil">
+    <div class="an-gauche">
+      <div class="tete-page an-tete">
+        <h1 class="entree" style="--i:0">Analyze a run</h1>
+        <p class="an-sous entree" style="--i:1">Get the index of one trail run. Climbing, terrain and that day's weather are taken into account.</p>
+      </div>
+      <div class="an-depot entree" id="via-file" style="--i:2">
+        <label class="depot" id="depot" for="champ-fichier">
+          <span class="depot-titre">Drop your file here</span>
+          <span class="depot-aide">GPX, FIT or TCX, up to 10&nbsp;MB</span>
+          <span class="bouton accent" id="bouton-fichier">Choose a file</span>
+          <input type="file" id="champ-fichier" accept=".gpx,.fit,.tcx,application/gpx+xml,application/octet-stream,text/xml,application/xml">
+        </label>
+        <div class="erreur-depot" id="erreur-depot" role="alert" hidden></div>
+        <p class="an-note">Trail runs only: from 10&nbsp;m of climbing per km. Your file is read in your browser. Only the track is sent for scoring.</p>
+      </div>
+      <section class="an-sources entree" aria-labelledby="an-co-titre" style="--i:3">
+        <h2 class="an-sources-titre" id="an-co-titre">Or connect an account</h2>
+        <ul class="an-mini">
+          <li class="an-co an-mini-co an-co-strava" id="via-strava">
+            <div class="an-co-tete"><span class="lm lm-strava"><img src="/assets/logos/strava-compatible.svg" alt="Compatible with Strava" width="213" height="18"></span><span class="an-co-etat" id="strava-etat">Beta</span></div>
+            <a class="bouton clair" id="src-strava" href="/strava/connect" aria-label="Connect Strava">Connect</a>
+          </li>
+          <li class="an-co an-mini-co" id="via-coros">
+            <div class="an-co-tete"><span class="lm lm-coros"><span class="an-co-marque">COROS</span></span><span class="an-co-etat">Read only</span></div>
+            <a class="bouton clair" id="src-coros" href="/coros/connect" aria-label="Connect COROS">Connect</a>
+          </li>
+        </ul>
+        <p class="an-tous"><a class="lien" href="/connectors">All connectors</a><span>Garmin, Suunto, Polar, Claude, ChatGPT</span></p>
+      </section>
+    </div>
+    <div class="an-droite">
+      <div class="source-message" id="source-message" role="status" hidden></div>
+      <section class="seances" id="seances" aria-labelledby="seances-titre" data-etat="vide">
+        <div class="seances-tete">
+          <h2 id="seances-titre">Your trail runs</h2>
+          <p class="seances-sous" hidden><span class="seances-periode">Last 30 days</span> from <span class="seances-sources"></span></p>
+        </div>
+        <div class="seances-accueil">
+          <p>Connect Strava or COROS and your recent trail runs show up here. No account? Drop a file instead.</p>
+          <div class="seances-accueil-actions">
+            <a class="bouton clair" href="/strava/connect" data-src-lien="strava">Connect Strava</a>
+            <a class="bouton clair" href="/coros/connect" data-src-lien="coros">Connect COROS</a>
+          </div>
+        </div>
+        <ol class="seances-liste" aria-label="Recent trail runs" tabindex="0"></ol>
+        <p class="seances-vide" hidden></p>
+        <div class="seances-pied">
+          <p class="seances-note" hidden></p>
+          <button type="button" class="bouton clair seances-plus" hidden>Show more runs</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="resultat" hidden>
+    <div class="fichier-bandeau">
+      <span>Run: <strong id="nom-fichier"></strong></span>
+      <button type="button" class="lien" id="autre-sortie">Analyze another run</button>
+    </div>
+    <ul class="avertissements" id="avertissements" hidden></ul>
+
+    <div class="res-grille">
+      <div class="res-gauche">
+        <div class="synthese" id="synthese" aria-live="polite">
+          <div id="synthese-contenu"></div>
+        </div>
+        <form class="depart-form" id="depart-form" hidden>
+          <p><strong>This file has no timestamps.</strong> Enter the start date and time (local time at the start). <span data-nom></span> then computes k alone: how hard the course was that day, without an index or speed.</p>
+          <div class="champs">
+            <div class="champ"><label for="depart-date">Date</label><input type="date" id="depart-date" required></div>
+            <div class="champ"><label for="depart-heure">Start time</label><input type="time" id="depart-heure" value="08:00" required></div>
+          </div>
+          <button class="bouton accent" type="submit">Compute k</button>
+        </form>
+        <dl class="kpis" id="kpis" hidden></dl>
+        <p class="note-kpis" id="note-kpis" hidden></p>
+
+        <section class="bloc revele" id="bloc-sim" hidden>
+          <h2>Simulator <span class="aide">What if the weather or the start had been different?</span></h2>
+          <div class="sim-resultat" id="sim-resultat" aria-live="polite">
+            <span class="sim-lib" id="sim-lib"></span>
+            <span class="sim-chiffre" id="sim-chiffre"></span>
+            <span class="sim-delta" id="sim-delta"></span>
+          </div>
+          <div class="echelle-k sim-echelle" id="sim-echelle" hidden></div>
+          <p class="sim-cle"><span><i class="c-jour"></i>your day</span><span><i class="c-ideal"></i>ideal conditions</span><span><i class="c-sim"></i>these conditions</span></p>
+          <div class="sim-grille">
+            <div class="reglage"><label for="s-tmax">Max temperature <output id="o-tmax"></output></label><input type="range" id="s-tmax" min="-10" max="40" step="1"></div>
+            <div class="reglage"><label for="s-vent">Average wind <output id="o-vent"></output></label><input type="range" id="s-vent" min="0" max="60" step="1"></div>
+            <div class="reglage"><label for="s-pluie">Rain during the run <output id="o-pluie"></output></label><input type="range" id="s-pluie" min="0" max="40" step="1"></div>
+            <div class="reglage"><label for="s-heure">Start time <output id="o-heure"></output></label><input type="range" id="s-heure" min="0" max="47" step="1"></div>
+            <div class="reglage"><label for="s-date">Date <span class="aide">loads that day's weather</span></label><input type="date" id="s-date"></div>
+          </div>
+          <div class="sim-actions"><button type="button" class="bouton clair" id="sim-retour" hidden>Back to the day of the run</button><span class="note" id="sim-etat" role="status"></span></div>
+        </section>
+
+        <section class="bloc revele" id="bloc-effets" aria-labelledby="effets-titre" hidden>
+          <h2><span id="effets-titre">Where your index comes from</span> <span class="aide" id="effets-aide"></span></h2>
+          <div class="cascade-cadre">
+            <p class="wf-etat" id="effets-etat" role="status"></p>
+            <div class="cascade" id="effets"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="res-droite">
+        <section class="bloc" id="bloc-carte">
+          <h2>Map <span class="aide" id="aide-carte"></span></h2>
+          <div id="carte" aria-label="Map of the track"></div>
+          <div class="legende" id="legende"></div>
+        </section>
+
+        <div id="plus-loin">
+          <section class="bloc revele" id="bloc-graphique">
+            <h2>Speed and profile</h2>
+            <div class="lecture" id="lecture" aria-live="off"></div>
+            <div class="graphique" id="graphique"></div>
+            <div class="legende" id="legende-graphique"></div>
+            <div class="indice-graphique" id="indice-graphique" aria-live="polite"></div>
+          </section>
+          <section class="bloc revele" id="bloc-portions">
+            <h2>Sections <span class="aide">Pick a row to see it on the map.</span></h2>
+            <div class="bascule" role="group" aria-label="How sections are cut">
+              <button type="button" id="mode-mont" aria-pressed="true">Climbs and descents</button>
+              <button type="button" id="mode-5km" aria-pressed="false">Every 5 km</button>
+            </div>
+            <div class="defilement"><table class="portions" id="table-portions"></table></div>
+            <p class="note-table" id="note-portions"></p>
+            <div class="detail-portion" id="detail-portion" hidden></div>
+          </section>
+        </div>
+
+        <section class="bloc" id="bloc-passages" hidden>
+          <ol class="passages" id="liste-passages"></ol>
+        </section>
+
+        <section class="bloc revele" id="bloc-partage" hidden>
+          <h2>Share</h2>
+          <div class="partage-grille">
+            <canvas class="apercu" id="apercu" width="1080" height="1080" aria-label="Preview of the image to share"></canvas>
+            <div>
+              <div class="partage-actions">
+                <button type="button" class="bouton accent" id="partage-telecharger">Download the image</button>
+                <button type="button" class="bouton clair" id="partage-partager" hidden>Share</button>
+              </div>
+              <label for="texte-partage" class="lib-partage">Text to copy</label>
+              <textarea class="texte-partage" id="texte-partage" readonly></textarea>
+              <div class="partage-actions"><button type="button" class="bouton clair" id="partage-copier">Copy</button></div>
+              <div class="confirmation" id="partage-confirmation" role="status"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-cadre">
+    <a class="pied-marque" href="/"><img src="/logo-sombre.svg" alt="IndexTrail" width="121" height="24"></a>
+    <p class="pied-texte">A performance index for trail runs. Beta.</p>
+    <nav aria-label="Footer">
+      <a href="/analyze" aria-current="page">Analyze</a>
+      <a href="/connectors">Connectors</a>
+      <a href="/method">Method</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/legal">Legal notice</a>
+    </nav>
+    <img class="pied-strava" src="/assets/logos/strava-compatible-white.svg" alt="Compatible with Strava" width="164" height="14">
+  </div>
+</footer>
+<script src="/assets/vendor/leaflet/leaflet.js"></script>
+<script type="module" src="/assets/app.js?v=waterfall_1112"></script>
+<script type="module" src="/assets/pages.js?v=retouches0212"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-titre>Privacy</title>
+<meta name="description" content="What IndexTrail reads, sends and keeps: your track is scored, then deleted.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F2EC">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=zoom0212">
+<script src="/assets/pincement.js?v=zoom0212"></script>
+<script src="/assets/mouvement.js?v=refonte0212"></script>
+<script src="/assets/visite.js?v=lien_0912" defer></script>
+</head>
+<body class="page-doc">
+<a class="evitement" href="#app">Skip to content</a>
+<header class="entete">
+  <div class="cadre entete-cadre">
+    <a class="marque" href="/"><img src="/logo.svg" alt="IndexTrail" width="121" height="24"></a>
+    <nav aria-label="Pages">
+      <a class="nav-texte" href="/connectors">Connectors</a>
+      <a class="nav-texte" href="/method">Method</a>
+      <a class="cta" href="/analyze">Analyze<span class="cta-plus">&nbsp;my run</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="cadre doc">
+  <nav class="plan" aria-label="On this page" data-plan>
+    <p class="plan-titre" aria-hidden="true">On this page</p>
+    <ol>
+      <li><a href="#navigateur">In your browser</a></li>
+      <li><a href="#envoi">What is sent</a></li>
+      <li><a href="#connexion">If you connect a watch</a></li>
+      <li data-compte hidden><a href="#compte">Your account</a></li>
+      <li><a href="#absent">What does not exist</a></li>
+      <li><a href="#mesure">Audience measurement</a></li>
+      <li><a href="#hebergement">Hosting</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+  <article class="me-article">
+    <div class="tete-page">
+      <h1 class="entree" style="--i:0">Privacy</h1>
+    <p class="me-chapo entree" style="--i:1" data-sans-compte>In one sentence: your track goes to the calculation, then it is deleted. No account. Details below.</p>
+    <p class="me-chapo entree" style="--i:1" data-compte hidden>In one sentence: your track goes to the calculation, then it is deleted. Your account is your Strava connection, and you can delete it at any time. Details below.</p>
+    </div>
+
+    <section class="me-section" id="navigateur" tabindex="-1" aria-labelledby="t-navigateur">
+      <h2 id="t-navigateur">What stays in your browser</h2>
+      <p>Your file (GPX, FIT or TCX) is read in your browser. The map, the chart, the hard sections and the splits are computed on your device.</p>
+    </section>
+    <section class="me-section" id="envoi" tabindex="-1" aria-labelledby="t-envoi">
+      <h2 id="t-envoi">What is sent</h2>
+      <p>To estimate k and the index, a simplified track of at most 5,000 points is sent: positions, altitudes, times. It is processed in memory on a server in France (Paris), then deleted. Nothing is written to disk. Nothing is used to train the model.</p>
+      <p>For weather and elevation, the server sends coordinates from the track to third-party services: Open-Meteo (weather), IGN (Géoplateforme, elevation in France) and OpenStreetMap (Overpass, terrain). These services receive coordinates, not your file or your name.</p>
+      <p>Outside France, elevation comes from Copernicus GLO-30: the server downloads the public elevation tile of the 1° square you crossed (about 100 km wide), hosted on Amazon Web Services. These tiles stay on the server for later calculations. They contain nothing from your track.</p>
+      <p>Map tiles (grey relief, no labels) are loaded from Esri: your browser tells them which area is shown.</p>
+    </section>
+    <section class="me-section" id="connexion" tabindex="-1" aria-labelledby="t-connexion">
+      <h2 id="t-connexion">If you connect your watch or Strava</h2>
+      <p>The Connect button for COROS (Polar soon) sends you to their site. You sign in and agree there, never here: we never see your password. Access is read only. We read only when you ask. First the list of your recent runs, with a short summary of each run to get its climbing. Then the file of the run you pick, and only that one.</p>
+      <p>The access key they give is encrypted and kept in a cookie in your browser, used for this only. It is not stored anywhere on our side. For COROS it expires after two hours at most. The Disconnect button hands it back to the provider, which cancels it, and deletes the cookie.</p>
+      <p>The run file passes through our server without being kept, then it is read in your browser like a dropped file. The rest is the same: simplified track sent for scoring, then deleted.</p>
+      <p>COROS allows 50 run files per day for each account. So the file of a COROS run you analyzed stays in your browser for 14 days, and is not downloaded again. Your browser also counts the COROS files it fetched today, to explain that limit. Both stay on your device.</p>
+      <p><strong>Strava (closed beta).</strong> Testers unlock it with a Beta code, kept in an encrypted cookie for 90 days. Once you connect, the IndexTrail server keeps your Strava access key. It lists your recent runs and fetches the one you pick, when you ask.</p>
+      <p><strong>Two lines in your description, if you agree.</strong> On the Strava page, a box lets us write to your activities. If you leave it ticked, each new trail run you upload is read and scored. The rule is the same as for your list of runs: a run, hike or walk with GPS, and at least 10 m of climbing per km. Then two lines are added at the top of its description: the score and a link to this site, like “IndexTrail 604, Demand 108%<br>https://indextrail.pages.dev/s/1”. Your own text stays below, untouched. Nothing else is ever written, and older runs are not changed. Before writing, the server keeps a copy of the previous description, so the two lines can be removed. That copy is deleted after 7 days, or when you disconnect. Untick the box to stay read only: then nothing is ever written. Disconnect stops everything.</p>
+      <p>Logs keep counters only: day, status, duration and your athlete number<span data-compte hidden>, only while you are connected</span>. You can remove access at any time in Strava, Settings, My Apps.</p>
+    </section>
+    <section class="me-section" id="compte" tabindex="-1" aria-labelledby="t-compte" data-compte hidden>
+      <h2 id="t-compte">Your account</h2>
+      <p>Your account is your Strava connection. There is no email and no password here. It starts when you connect Strava and ends when you delete it or revoke access.</p>
+      <p><strong>What the server keeps for your account.</strong> Your Strava athlete number, your access key, the date the account was created and your settings.</p>
+      <p><strong>Strava results, 7 days.</strong> When one of your Strava runs is scored, on Analyze or when you upload it, the server keeps its result for 7 days: date, name, distance, gain, IndexTrail, Demand and the model version. Then it is deleted. A run you delete on Strava is deleted here at once. A run already scored is not scored again.</p>
+      <p><strong>Your history stays in your browser.</strong> The results you score are kept in the local storage of this browser, so My runs can list them. At your first connection, this history is linked to your account. When you open an older Strava run, its result is read again from the IndexTrail line of its description, without a new calculation.</p>
+      <p><strong>Results of your files.</strong> The results of files you drop (GPX, FIT or TCX) are kept with your account until you delete it: date, name, distance, gain, IndexTrail, Demand and the model version. Never the file or the track.</p>
+      <p><strong>Delete everything.</strong> On My runs, Delete my account and data erases your account, your Strava results, your other results, the copies of your descriptions and your access key. Your name and athlete number leave our statistics, and your athlete number is removed from our counters. Strava is asked to revoke access. The history in this browser is erased too, and a screen confirms what was erased. If you revoke access on Strava (Settings, My Apps), the same data is erased on our side. You can also ask by email, see Contact.</p>
+      <p>Our counters keep your athlete number only while you are connected, never your name or your runs. When you delete your account or revoke access, your athlete number is removed from the counters. Only counts with no number stay. Strava may collect data about your use of apps connected to it, under its own <a href="https://www.strava.com/legal/privacy" rel="noopener">privacy policy</a>.</p>
+    </section>
+    <section class="me-section" id="absent" tabindex="-1" aria-labelledby="t-absent">
+      <h2 id="t-absent">What does not exist</h2>
+      <p data-compte hidden>No email, no password, no advertising. No cookie until you connect a watch, Strava or enter a Beta code; after that, only the technical cookies described above.</p>
+      <p data-sans-compte>No account, no advertising. No cookie until you connect a watch, Strava or enter a Beta code; after that, only the technical cookies described above.</p>
+    </section>
+    <section class="me-section" id="mesure" tabindex="-1" aria-labelledby="t-mesure">
+      <h2 id="t-mesure">Audience measurement</h2>
+      <p>A random identifier is kept in your browser (local storage) to count visitors. It is renewed every 13 months. It is a limited audience measure, run by this site alone: no third party, no advertising tool, and it does not follow you from site to site. For each page you open, the server keeps: day and time (to the minute), the page, the name of the site the link came from, the ?ref= parameter, whether you came through the link in a Strava description, this random identifier, your country and region (from the network of our host), and the kind of device, browser and system. Never your IP address. These counts are deleted after 25 months at most.</p>
+      <p>If you connect Strava, the server also keeps your Strava first name, last name and athlete number, to count the lines written for you. The link under your line ends with a short number, the same for all your runs and without your name, so we can count the visits that come from your descriptions. Never your activities or their content.<span data-compte hidden> This is kept only while you are connected. When you delete your account or revoke access, your name and athlete number are erased, and the short number of your link is never given to anyone else.</span></p>
+      <p class="opposition">You can opt out at any time. <button type="button" class="bouton clair" id="ne-pas-compter">Don't count me</button> <span id="ne-pas-compter-etat" role="status"></span></p>
+      <p>For each calculation or simulation, the log keeps: day and time (to the minute), the kind of request (calculation or simulation), the channel (site, AI assistant or Strava), where the link came from (the ?ref= parameter), the file type, this random identifier, the distance rounded to 10 km, the calculation time, the outcome (success or error) and the error if any. No track, no coordinates, no IP address, no file name.</p>
+      <p>To limit the number of calculations per visitor, the server sees your IP address in a scrambled form, with a key that changes every day. This scrambled form stays in memory until the end of the day at most and is never written to disk.</p>
+    </section>
+    <section class="me-section" id="hebergement" tabindex="-1" aria-labelledby="t-hebergement">
+      <h2 id="t-hebergement">Hosting</h2>
+      <p>The site is hosted by Cloudflare Pages. Like any host, Cloudflare sees the IP addresses of connections.</p>
+    </section>
+    <section class="me-section" id="contact" tabindex="-1" aria-labelledby="t-contact">
+      <h2 id="t-contact">Contact</h2>
+      <p>A question, or a request to delete your data<span data-compte hidden> or your account</span>: <a href="mailto:contact@example.org">contact@example.org</a></p>
+    </section>
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-cadre">
+    <a class="pied-marque" href="/"><img src="/logo-sombre.svg" alt="IndexTrail" width="121" height="24"></a>
+    <p class="pied-texte">A performance index for trail runs. Beta.</p>
+    <nav aria-label="Footer">
+      <a href="/analyze">Analyze</a>
+      <a href="/connectors">Connectors</a>
+      <a href="/method">Method</a>
+      <a href="/privacy" aria-current="page">Privacy</a>
+      <a href="/legal">Legal notice</a>
+    </nav>
+    <img class="pied-strava" src="/assets/logos/strava-compatible-white.svg" alt="Compatible with Strava" width="164" height="14">
+  </div>
+</footer>
+<script type="module" src="/assets/page-simple.js?v=refonte0212"></script>
+<script type="module" src="/assets/pages.js?v=refonte0212"></script>
+</body>
+</html>

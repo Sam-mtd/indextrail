@@ -1,0 +1,89 @@
+/* Waterfall de /analyze (lot waterfall_1112) : bloc #bloc-effets, une ligne par barre : nom | (i) | barre | valeur.
+   Chargée par analyze.html seulement (site.css, partagée par les autres pages, n'est pas touchée).
+   Couleurs de la charte : base grise, rose = des points en plus, vert = des points en moins, sous-total et total en
+   encre ; liaisons pointillées entre barres. Lignes de hauteur fixe (nom sur 2 lignes au plus) : le squelette d'attente
+   a la hauteur du résultat, et le message d'attente est posé dessus sans prendre de place.
+   Au doigt (pointer: coarse) : lignes de 44 px et bouton (i) de 44 x 44, aucune cible ne mord sur sa voisine. */
+
+.cascade {
+  --wf-ligne: 30px; --wf-barre: 14px; --wf-nom: 172px; --wf-info: 24px; --wf-val: 52px;
+  font-size: 14px;
+}
+.wf-groupe {
+  margin: var(--e4) 0 var(--e1); font: 600 12px/16px var(--texte); letter-spacing: .06em; text-transform: uppercase; color: var(--gris);
+}
+.wf-groupe:first-child { margin-top: 0; }
+
+.wf-ligne {
+  display: grid; grid-template-columns: var(--wf-nom) var(--wf-info) minmax(0, 1fr) var(--wf-val);
+  align-items: center; column-gap: var(--e2); height: var(--wf-ligne);
+}
+.wf-nom {
+  line-height: 1.2; overflow-wrap: anywhere; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+}
+.wf-val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wf-fort .wf-nom, .wf-fort .wf-val { font-weight: 700; }
+
+.wf-zone { position: relative; align-self: stretch; min-width: 0; }
+.wf-barre {
+  position: absolute; top: 50%; height: var(--wf-barre); margin-top: calc(var(--wf-barre) / -2);
+  border-radius: 2px; background: var(--ligne);
+}
+.wf-plus .wf-barre { background: var(--accent); }
+.wf-moins .wf-barre { background: var(--k-facile); }
+.wf-zero .wf-barre { background: var(--ligne-forte); }
+.wf-sous_total .wf-barre, .wf-total .wf-barre { background: var(--encre); }
+.wf-lien { position: absolute; width: 0; border-left: 1px dotted var(--ligne-forte); }
+.wf-lien.haut { top: 0; bottom: calc(50% + var(--wf-barre) / 2); }
+.wf-lien.bas { top: calc(50% + var(--wf-barre) / 2); bottom: 0; }
+
+/* bouton (i) : même dessin que le « ? » des termes */
+.wf-info {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--wf-info); height: var(--wf-info); padding: 0; border: 0; border-radius: 50%; background: none; color: var(--encre); cursor: help;
+}
+.wf-info span {
+  display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border: 1.5px solid currentColor; border-radius: 50%;
+  font: 700 11px/1 var(--texte); transition: background-color var(--t-rapide), color var(--t-rapide);
+}
+@media (hover: hover) { .wf-info:hover span { background: var(--encre); color: #fff; } }
+.wf-info[aria-expanded="true"] span { background: var(--encre); color: #fff; }
+.wf-info:focus-visible { outline-offset: 0; }
+
+/* attente : squelette de même hauteur, pulsation douce (coupée sous mouvement réduit) */
+.cascade.attente .wf-nom::before, .cascade.attente .wf-val::before {
+  content: ""; display: block; height: 10px; border-radius: 3px; background: var(--gris-clair);
+}
+.cascade.attente .wf-nom::before { width: 64%; }
+.cascade.attente .wf-val::before { width: 70%; margin-left: auto; }
+.cascade.attente .wf-barre { background: var(--gris-clair); }
+@media (prefers-reduced-motion: no-preference) {
+  .cascade.attente .wf-ligne { animation: wf-pulse 1.4s var(--sortie-douce) infinite alternate; }
+}
+@keyframes wf-pulse { from { opacity: 1; } to { opacity: .45; } }
+/* message d'attente posé sur le squelette, hors du flux : son texte peut changer sans rien décaler */
+.cascade-cadre { position: relative; }
+.wf-etat {
+  position: absolute; z-index: 1; top: 88px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 2 * var(--e4)); margin: 0; padding: var(--e2) var(--e4);
+  border: 1px solid var(--ligne); border-radius: 999px; background: var(--fond);
+  font-size: 14px; line-height: 1.35; text-align: center; color: var(--encre);
+}
+.wf-etat:empty { display: none; }
+.cascade .erreur-calcul { margin-bottom: var(--e3); }
+
+@media (max-width: 960px) {
+  #bloc-effets { order: 5; }
+}
+@media (max-width: 640px) {
+  .cascade { --wf-ligne: 34px; --wf-barre: 12px; --wf-nom: 124px; --wf-val: 40px; font-size: 13px; }
+  .wf-ligne { column-gap: 6px; }
+}
+@media (pointer: coarse) {
+  .cascade { --wf-ligne: 44px; --wf-info: 44px; }
+}
+
+/* v7 (lot C) : sous le titre, la ligne d'aide puis la ligne « Typical trail: ... », chacune sur sa ligne */
+#effets-aide { flex-basis: 100%; }
+.wf-aide-ligne { display: block; }

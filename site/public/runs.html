@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-titre>My runs</title>
+<meta name="description" content="Your scored runs, kept in your browser and with your Strava connection.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F2EC">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=comptes_1012">
+<script src="/assets/pincement.js?v=zoom0212"></script>
+<script src="/assets/mouvement.js?v=refonte0212"></script>
+<script src="/assets/visite.js?v=lien_0912" defer></script>
+</head>
+<body class="page-doc">
+<a class="evitement" href="#app">Skip to content</a>
+<header class="entete">
+  <div class="cadre entete-cadre">
+    <a class="marque" href="/"><img src="/logo.svg" alt="IndexTrail" width="121" height="24"></a>
+    <nav aria-label="Pages">
+      <a class="nav-texte" href="/connectors">Connectors</a>
+      <a class="nav-texte" href="/method">Method</a>
+      <a class="cta" href="/analyze">Analyze<span class="cta-plus">&nbsp;my run</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="cadre mes-runs" data-etat="charge">
+  <div class="tete-page">
+    <h1 class="entree" style="--i:0">My runs</h1>
+    <p class="mr-chapo" data-pour="connecte" hidden>Your account is your Strava connection. Runs scored here are listed below.</p>
+    <p class="mr-chapo" data-pour="anonyme" hidden>Connect Strava to keep your runs with your account. Until then, runs you score stay in this browser only.</p>
+    <p class="mr-chapo" data-pour="inactif" hidden>Accounts are not available right now. Your runs are scored as usual on <a class="lien" href="/analyze">Analyze</a>.</p>
+  </div>
+
+  <p class="mr-attente" data-pour="charge" role="status">Loading your runs…</p>
+
+  <section class="mr-liste" data-pour="connecte anonyme" hidden aria-labelledby="t-liste">
+    <div class="mr-liste-tete">
+      <h2 id="t-liste">Scored runs</h2>
+      <a class="bouton accent" data-pour="anonyme" hidden href="/connectors?via=strava">Connect Strava</a>
+    </div>
+    <p class="mr-vide" id="mr-vide" hidden>No scored run yet. <a class="lien" href="/analyze">Analyze a run</a> and it shows up here.</p>
+    <ol class="mr-runs" id="mr-runs"></ol>
+    <p class="mr-note">Strava results stay with your account for 7 days, then in this browser only. Under each run: the model version, or a note when the result was read from your Strava description.</p>
+  </section>
+
+  <section class="mr-effacer" data-pour="connecte" hidden aria-labelledby="t-effacer">
+    <h2 id="t-effacer">Delete my account and data</h2>
+    <p>This erases your account, the Strava results kept for 7 days, your other saved results, the copies of your descriptions and your Strava access key. Your name and athlete number leave our statistics, and your athlete number is removed from our counters. Strava is told to revoke access. The history in this browser is erased too.</p>
+    <p>The lines already written in your Strava descriptions stay there. You can edit them on Strava.</p>
+    <button type="button" class="bouton clair" id="mr-supprimer">Delete my account and data</button>
+    <div class="mr-confirmer" id="mr-confirmer" hidden>
+      <p><strong>Delete everything now?</strong> This cannot be undone.</p>
+      <div class="mr-actions">
+        <button type="button" class="bouton accent" id="mr-oui">Yes, delete everything</button>
+        <button type="button" class="bouton clair" id="mr-non">Cancel</button>
+      </div>
+    </div>
+    <p class="mr-erreur" id="mr-erreur" role="alert" hidden></p>
+  </section>
+
+  <section class="mr-fait" data-pour="supprime" hidden aria-labelledby="t-fait" tabindex="-1">
+    <h2 id="t-fait">Your account and data are deleted</h2>
+    <p>Here is what was erased on our side:</p>
+    <ul id="mr-efface"></ul>
+    <p id="mr-strava"></p>
+    <p>You can still score runs without an account. <a class="lien" href="/analyze">Analyze a run</a></p>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-cadre">
+    <a class="pied-marque" href="/"><img src="/logo-sombre.svg" alt="IndexTrail" width="121" height="24"></a>
+    <p class="pied-texte">A performance index for trail runs. Beta.</p>
+    <nav aria-label="Footer">
+      <a href="/analyze">Analyze</a>
+      <a href="/connectors">Connectors</a>
+      <a href="/method">Method</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/legal">Legal notice</a>
+    </nav>
+    <img class="pied-strava" src="/assets/logos/strava-compatible-white.svg" alt="Compatible with Strava" width="164" height="14">
+  </div>
+</footer>
+<script type="module" src="/assets/page-simple.js?v=refonte0212"></script>
+<script type="module" src="/assets/pages.js?v=comptes_1012"></script>
+<script type="module" src="/assets/runs.js?v=comptes_prod_1012"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* lot exigence_0912 : titres des jauges, jauge Demand (40 à 160, 100 au milieu, 4 zones), bulles des trois chiffres.
+   Couleurs de la charte (site.css) : vert --k-facile, gris --ligne, rose --accent-pale / --accent / --accent-fonce. */
+.jauge-titre { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); margin: 0 0 6px; font: 600 13px/1.2 var(--texte); color: var(--encre); }
+.jauge-titre .lib-aide { gap: 4px; }
+.je-valeur { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.je-valeur b { font: 650 14px/1 var(--texte); font-variant-numeric: tabular-nums; }
+.je-zone { font: 500 13px/1 var(--texte); color: var(--gris); }
+.je-rail { position: relative; display: flex; height: 6px; border-radius: 3px; overflow: visible; }
+.je-seg { display: block; height: 100%; }
+.je-seg:first-child { border-radius: 3px 0 0 3px; }
+.je-seg:nth-child(4) { border-radius: 0 3px 3px 0; }
+.je-seg.z-roulant { background: var(--k-facile); opacity: .55; }
+.je-seg.z-typique { background: var(--ligne); }
+.je-seg.z-exigeant { background: var(--accent); opacity: .7; }
+.je-seg.z-tres { background: var(--accent-fonce); }
+.je-centre { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--encre); opacity: .45; }
+.je-pin { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--encre); border: 3px solid var(--fond); }
+.je-mots { display: flex; margin-top: var(--e2); font: 500 11px/1.15 var(--texte); color: var(--gris); }
+.je-mot { display: block; padding: 0 2px; text-align: center; }
+.res-exigence { margin-top: var(--e4); }
+.res-echelle-titre { margin-top: var(--e4); }
+
+/* jauge Difficulty : plus dur à droite, même sens que Demand (09/12) */
+.echelle-k .rail { background: linear-gradient(90deg, var(--k-facile) 0%, var(--k-moyen) 50%, var(--k-dur) 100%); }
+
+/* bandeau sombre de l'accueil */
+.bandeau-k .jauge-titre { color: #fff; }
+.bandeau-k .echelle-k + .jauge-exigence, .bandeau-k .jauge-exigence { margin-top: var(--e4); }
+.bandeau-score .je-zone, .bandeau-score .je-mots { color: var(--nuit-texte); }
+.bandeau-score .je-valeur b { color: #fff; }
+.bandeau-score .je-seg.z-typique { background: #4A524C; }
+.bandeau-score .je-seg.z-roulant { opacity: .8; }
+.bandeau-score .je-centre { background: #fff; opacity: .6; }
+.bandeau-score .je-pin { background: #fff; border-color: var(--nuit); }
+.bandeau-score .aide-bulle { color: var(--nuit-texte); }
+@media (hover: hover) { .bandeau-score .aide-bulle:hover span { background: #fff; color: var(--nuit); } }
+.bandeau-score .aide-bulle[aria-expanded="true"] span { background: #fff; color: var(--nuit); }
+.bandeau-score .petit .lib-aide { gap: 4px; }
+
+/* page méthode : les trois chiffres */
+.trois-chiffres { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--e3); }
+.trois-chiffres b { font-weight: 650; }
+.ligne-strava-ex { font: 500 14px/1.4 var(--mono, ui-monospace, monospace); white-space: nowrap; }
+
+/* page méthode simplifiée (09/12) : carte des trois nombres de la course d'exemple */
+.me-exemple { margin: 0 0 var(--e5); padding: var(--e4); display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: var(--e3) var(--e6); align-items: start; border: 1px solid var(--ligne); border-radius: var(--r-grand); background: var(--surface); }
+.me-ex-grand { margin: 4px 0 0; font: 800 56px/1 var(--affiche); color: var(--encre); font-variant-numeric: tabular-nums; }
+.me-ex-marge { margin-left: 8px; font: 600 16px/1 var(--texte); color: var(--gris); }
+.me-ex-kval { font: 650 14px/1 var(--texte); font-variant-numeric: tabular-nums; }
+.me-ex-jauges { display: grid; gap: var(--e4); min-width: 0; }
+.me-exemple .echelle-k .rail { margin-top: 4px; }
+.me-exemple figcaption { grid-column: 1 / -1; padding-top: var(--e3); border-top: 1px solid var(--ligne); color: var(--encre-douce); font-size: 14px; line-height: 1.5; }
+.me-exemple figcaption .ligne-strava-ex { white-space: normal; }
+@media (max-width: 640px) {
+  .me-exemple { grid-template-columns: minmax(0, 1fr); padding: var(--e3); }
+  .me-ex-grand { font-size: 48px; }
+}

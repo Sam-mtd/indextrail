@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-titre>Method</title>
+<meta name="description" content="What IndexTrail, Difficulty and Demand mean, how they are computed, and the limits of the model.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F2EC">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=zoom0212">
+<link rel="stylesheet" href="/assets/exigence.css?v=simple_0912">
+<script src="/assets/pincement.js?v=zoom0212"></script>
+<script src="/assets/mouvement.js?v=refonte0212"></script>
+<script src="/assets/visite.js?v=lien_0912" defer></script>
+</head>
+<body class="page-methode page-doc">
+<a class="evitement" href="#app">Skip to content</a>
+<header class="entete">
+  <div class="cadre entete-cadre">
+    <a class="marque" href="/"><img src="/logo.svg" alt="IndexTrail" width="121" height="24"></a>
+    <nav aria-label="Pages">
+      <a class="nav-texte" href="/connectors">Connectors</a>
+      <a class="nav-texte" href="/method" aria-current="page">Method</a>
+      <a class="cta" href="/analyze">Analyze<span class="cta-plus">&nbsp;my run</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="cadre doc">
+  <nav class="plan" aria-label="On this page" data-plan>
+    <p class="plan-titre" aria-hidden="true">On this page</p>
+    <ol>
+      <li><a href="#chiffres">Three numbers</a></li>
+      <li><a href="#parcours">From file to index</a></li>
+      <li><a href="#denivele">What raises k</a></li>
+      <li><a href="#precision">Precision</a></li>
+      <li><a href="#limites">Limits</a></li>
+      <li><a href="#regles">Details</a></li>
+    </ol>
+  </nav>
+  <article class="me-article">
+    <div class="tete-page">
+      <h1 class="entree" style="--i:0">Where the number comes from.</h1>
+      <p class="me-chapo entree" style="--i:1">Each run gets three numbers: IndexTrail, Difficulty and Demand. Here is what they mean and how far you can trust them.</p>
+    </div>
+
+    <section class="me-section" id="chiffres" tabindex="-1" aria-labelledby="t-chiffres">
+      <h2 id="t-chiffres">Three numbers</h2>
+      <p class="me-intro">A sample race: 29.0&nbsp;km, 1,660&nbsp;m up, 3&nbsp;h&nbsp;33, 25&nbsp;&deg;C.</p>
+      <figure class="me-exemple revele" aria-label="The three numbers of the sample race">
+        <div class="me-ex-index">
+          <p class="jauge-titre"><span class="lib-aide" data-bulle-pour="indextrail">IndexTrail</span></p>
+          <p class="me-ex-grand">604<span class="me-ex-marge">&plusmn; 23</span></p>
+        </div>
+        <div class="me-ex-jauges">
+          <div class="me-ex-k">
+            <p class="jauge-titre"><span class="lib-aide" data-bulle-pour="difficulty">Difficulty</span><b class="me-ex-kval">k 73.9</b></p>
+            <div class="echelle-k" id="me-echelle" hidden>
+              <div class="rail"><span class="pin"></span></div>
+              <div class="bornes"><span>easier</span><span>harder</span></div>
+            </div>
+          </div>
+          <div class="jauge-exigence" id="me-exigence" hidden></div>
+        </div>
+        <figcaption>On Strava, if you allow it, the first line of the description reads <span class="ligne-strava-ex" translate="no">IndexTrail 604, Demand 108%</span>, with a link to this site below.</figcaption>
+      </figure>
+      <dl class="me-liste">
+        <div><dt>IndexTrail</dt><dd>Your level of the day: your speed corrected for difficulty. IndexTrail = k &times; your average speed, stops included. Comparable from one run to the next.</dd></div>
+        <div><dt>Difficulty (k)</dt><dd>What this run cost you, distance, climbing, terrain and weather included. A flat 10&nbsp;km is about 45, a mountain ultra goes over 100. The gauge places your k among race editions of the same distance, harder on the right.</dd></div>
+        <div><dt>Demand</dt><dd>How hard the course and conditions were for the distance. Demand = 100 &times; k / median k of races of the same distance (&plusmn; 15&nbsp;% in km). 100 is a typical trail of that length, 120 is 20&nbsp;% harder. It lets you compare a 13&nbsp;km and a 100&nbsp;km run. Under 85: runnable. 85 to 115: typical. 115 to 140: demanding. Over 140: very demanding.</dd></div>
+      </dl>
+    </section>
+
+    <section class="me-section" id="parcours" tabindex="-1" aria-labelledby="t-parcours">
+      <h2 id="t-parcours">From your file to the index</h2>
+      <ol class="me-etapes">
+        <li class="revele"><span class="me-n">1</span><div><b>Your file</b><p>The GPS track and the clock. Stops count, as in a race.</p></div><em>8.17<small>km/h</small></em></li>
+        <li class="revele"><span class="me-n">2</span><div><b>The course</b><p>Climbing rebuilt from terrain data (IGN in France, Copernicus elsewhere), not from the watch. Surface from OpenStreetMap.</p></div><em>1,660<small>m up</small></em></li>
+        <li class="revele"><span class="me-n">3</span><div><b>The day</b><p>Weather hour by hour, where you were when you were there (Open-Meteo). Share of the run in the dark.</p></div><em>25<small>&deg;C max</small></em></li>
+        <li class="revele"><span class="me-n">4</span><div><b>Difficulty (k)</b><p>A model learned on about 10,000 race editions turns course and day into one number. It does not look at you.</p></div><em>73.9<small>Demand 108%</small></em></li>
+        <li class="me-fin revele"><span class="me-n">5</span><div><b>Your IndexTrail</b><p>73.9 &times; 8.17 km/h.</p></div><em>604<small>&plusmn; 23</small></em></li>
+      </ol>
+    </section>
+
+    <section class="me-section" id="denivele" tabindex="-1" aria-labelledby="t-denivele">
+      <h2 id="t-denivele">What raises k</h2>
+      <figure class="me-graphe revele" id="g-dplus" data-graphe="climbing"><figcaption></figcaption></figure>
+      <p>Heat, rain, night and altitude raise it too. Same sample race, same finish time: at 35&nbsp;&deg;C instead of 25, the IndexTrail gains about 25 points.</p>
+    </section>
+
+    <section class="me-section" id="precision" tabindex="-1" aria-labelledby="t-precision">
+      <h2 id="t-precision">How precise it is</h2>
+      <p>The average error on k, measured on race editions the model had not seen, is 2.7 at 20&nbsp;km, 2.9 at 50&nbsp;km, 3.7 at 100&nbsp;km and 4.2 at 100 miles. Times your speed, it gives the &plusmn; next to your IndexTrail: about &plusmn; 23 at 8&nbsp;km/h over 30&nbsp;km.</p>
+    </section>
+
+    <section class="me-section" id="limites" tabindex="-1" aria-labelledby="t-limites">
+      <h2 id="t-limites">Limits</h2>
+      <ul class="me-puces">
+        <li>Trail only: 10 m of climbing per km or more. Flatter runs are not scored.</li>
+        <li>Built for 5 to 200 km. Under 7 km and over 186 km, less reliable.</li>
+        <li>No timestamps in the file: k only, no IndexTrail.</li>
+        <li>Weather service down: nothing is computed. We never guess the weather.</li>
+      </ul>
+    </section>
+
+    <section class="me-section" id="regles" tabindex="-1" aria-labelledby="t-regles">
+      <h2 id="t-regles">Details</h2>
+      <dl class="me-liste">
+        <div><dt>Time</dt><dd>The IndexTrail uses elapsed time, stops included. Moving time (stops under 0.5 km/h for 10 s or more removed) only sets effort speed and the map colours.</dd></div>
+        <div><dt>Sections</dt><dd>Climbs and descents of 50 m or more, or every 5 km. Section index = IndexTrail &times; section effort speed / run effort speed. Effort speed = (km + gain / 100) per hour.</dd></div>
+        <div><dt>Simulator</dt><dd>Same finish time, other temperature, wind, rain, start time or date.</dd></div>
+        <div><dt>Connected runs</dt><dd>Strava and COROS runs, or files sent by an AI assistant with <code translate="no">analyze_run_file</code>, go through the same calculation as a dropped file. COROS and AI assistants are read only. Strava (closed beta) writes only if you leave its write box ticked: two lines at the top of the description of your new trail runs, the score and a link to this site. Nothing else is written. Details in <a href="/privacy">Privacy</a>.</dd></div>
+      </dl>
+      <p class="me-note"><span data-nom>IndexTrail</span> is not linked to any race organizer.</p>
+      <p class="me-cta"><a class="bouton accent" href="/analyze">Analyze my run</a> <a class="bouton clair" href="/connectors">Connect a watch</a></p>
+    </section>
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-cadre">
+    <a class="pied-marque" href="/"><img src="/logo-sombre.svg" alt="IndexTrail" width="121" height="24"></a>
+    <p class="pied-texte">A performance index for trail runs. Beta.</p>
+    <nav aria-label="Footer">
+      <a href="/analyze">Analyze</a>
+      <a href="/connectors">Connectors</a>
+      <a href="/method" aria-current="page">Method</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/legal">Legal notice</a>
+    </nav>
+    <img class="pied-strava" src="/assets/logos/strava-compatible-white.svg" alt="Compatible with Strava" width="164" height="14">
+  </div>
+</footer>
+<script type="module" src="/assets/page-simple.js?v=refonte0212"></script>
+<script type="module" src="/assets/methode.js?v=simple_0912"></script>
+<script type="module" src="/assets/pages.js?v=refonte0212"></script>
+</body>
+</html>

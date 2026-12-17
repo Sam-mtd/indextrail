@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-titre data-garde="1">Connectors</title>
+<meta name="description" content="Connect Strava or COROS once, then pick a recent trail run on Analyze.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F2EC">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=zoom0212">
+<script src="/assets/pincement.js?v=zoom0212"></script>
+<script src="/assets/mouvement.js?v=retouches0212"></script>
+<script src="/assets/visite.js?v=lien_0912" defer></script>
+</head>
+<body class="page-connecteurs">
+<a class="evitement" href="#app">Skip to content</a>
+<header class="entete">
+  <div class="cadre entete-cadre">
+    <a class="marque" href="/"><img src="/logo.svg" alt="IndexTrail" width="121" height="24"></a>
+    <nav aria-label="Pages">
+      <a class="nav-texte" href="/connectors" aria-current="page">Connectors</a>
+      <a class="nav-texte" href="/method">Method</a>
+      <a class="cta" href="/analyze">Analyze<span class="cta-plus">&nbsp;my run</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="cadre co-page">
+  <div class="tete-page co-tete">
+    <h1 class="entree" style="--i:0">Connectors</h1>
+    <p class="an-sous entree" style="--i:1">Connect your watch or your app once. Then pick a run on <a class="lien" href="/analyze">Analyze</a>.</p>
+  </div>
+  <div class="source-message" id="source-message" role="status" hidden></div>
+  <ul class="an-connecteurs co-grille cascade" aria-label="Connectors">
+        <li class="an-co an-co-strava" id="via-strava">
+          <div class="an-co-tete"><span class="lm lm-strava"><img src="/assets/logos/strava-compatible.svg" alt="Compatible with Strava" width="213" height="18"></span><span class="an-co-etat" id="strava-etat">Beta</span></div>
+          <p class="an-co-aide">Your Strava runs. If you leave the write box ticked on Strava, we add two lines at the top of the description of your new trail runs, like “IndexTrail 604, Demand 108%<br>https://indextrail.pages.dev/s/1”. Nothing else is written. Untick it to stay read only. Disconnect stops everything.</p>
+          <a class="bouton accent" id="src-strava" href="/strava/connect" hidden>Connect Strava</a>
+          <div class="an-co-beta">
+            <form class="beta-form" id="beta-form">
+              <label class="vh" for="beta-code">Beta code</label>
+              <input id="beta-code" name="code" autocomplete="off" spellcheck="false" maxlength="32" placeholder="Beta code…">
+              <button type="submit" class="bouton clair">Use code</button>
+            </form>
+            <p class="beta-msg" id="beta-msg" role="status">Strava is in closed beta. Enter your code to connect.</p>
+          </div>
+        </li>
+        <li class="an-co" id="via-coros">
+          <div class="an-co-tete"><span class="lm lm-coros"><span class="an-co-marque">COROS</span></span><span class="an-co-etat">Read only</span></div>
+          <p class="an-co-aide">Your COROS runs of the last 30 days, read only.</p>
+          <a class="bouton accent" id="src-coros" href="/coros/connect">Connect COROS</a>
+        </li>
+        <li class="an-co clos" id="via-polar">
+          <div class="an-co-tete"><span class="lm lm-polar"><span class="an-co-marque">Polar</span></span><span class="an-co-etat">Coming soon</span></div>
+          <p class="an-co-aide">Your Polar runs, read only.</p>
+          <a class="bouton accent" id="src-polar" href="/polar/connect">Connect Polar</a>
+        </li>
+        <li class="an-co" id="via-garmin">
+          <div class="an-co-tete"><span class="lm lm-garmin"><span class="an-co-marque">Garmin</span></span><span class="an-co-etat">File</span></div>
+          <p class="an-co-aide">In Garmin Connect, open the activity, then Export original. Drop the FIT on Analyze.</p>
+        </li>
+        <li class="an-co" id="via-suunto">
+          <div class="an-co-tete"><span class="lm lm-suunto"><span class="an-co-marque">Suunto</span></span><span class="an-co-etat">File</span></div>
+          <p class="an-co-aide">In the Suunto app, open the activity, then Export GPX. Drop it on Analyze.</p>
+        </li>
+        <li class="an-co an-co-mcp" id="via-claude">
+          <div class="an-co-tete"><span class="lm lm-claude"><span class="an-co-marque">Claude</span></span><span class="an-co-etat">MCP</span></div>
+          <p class="an-co-aide">Settings, Connectors, Add custom connector, then paste:</p>
+          <p class="an-co-code"><code data-mcp translate="no">/mcp</code><button type="button" class="lien" data-copier="#via-claude code">Copy</button></p>
+        </li>
+        <li class="an-co an-co-mcp" id="via-chatgpt">
+          <div class="an-co-tete"><span class="lm lm-chatgpt"><span class="an-co-marque">ChatGPT</span></span><span class="an-co-etat">MCP</span></div>
+          <p class="an-co-aide">Settings, Connectors, Developer mode, Create, then paste:</p>
+          <p class="an-co-code"><code data-mcp translate="no">/mcp</code><button type="button" class="lien" data-copier="#via-chatgpt code">Copy</button></p>
+        </li>
+        <li class="an-co an-co-fichier" id="via-fichier">
+          <div class="an-co-tete"><span class="an-co-nom">Any other watch</span><span class="an-co-etat">File</span></div>
+          <p class="an-co-aide co-suite">No account to connect? Export the run as FIT, GPX or TCX.</p>
+          <a class="bouton clair" href="/analyze">Drop a file on Analyze</a>
+        </li>
+  </ul>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-cadre">
+    <a class="pied-marque" href="/"><img src="/logo-sombre.svg" alt="IndexTrail" width="121" height="24"></a>
+    <p class="pied-texte">A performance index for trail runs. Beta.</p>
+    <nav aria-label="Footer">
+      <a href="/analyze">Analyze</a>
+      <a href="/connectors" aria-current="page">Connectors</a>
+      <a href="/method">Method</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/legal">Legal notice</a>
+    </nav>
+    <img class="pied-strava" src="/assets/logos/strava-compatible-white.svg" alt="Compatible with Strava" width="164" height="14">
+  </div>
+</footer>
+<script type="module" src="/assets/connecteurs.js?v=retouches0212"></script>
+<script type="module" src="/assets/pages.js?v=retouches0212"></script>
+</body>
+</html>

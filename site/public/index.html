@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-titre>IndexTrail</title>
+<meta name="description" content="Drop a trail run and get your performance index, scored against the course and the weather of that day.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F2EC">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bigshoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/assets/site.css?v=zoom0212">
+<link rel="stylesheet" href="/assets/exigence.css?v=demand_0912">
+<script src="/assets/pincement.js?v=zoom0212"></script>
+<script src="/assets/mouvement.js?v=refonte0212"></script>
+<script src="/assets/visite.js?v=lien_0912" defer></script>
+</head>
+<body class="page-accueil">
+<a class="evitement" href="#contenu">Skip to content</a>
+<header class="entete">
+  <div class="cadre entete-cadre">
+    <a class="marque" href="/" aria-current="page"><img src="/logo.svg" alt="IndexTrail" width="121" height="24"></a>
+    <nav aria-label="Pages">
+      <a class="nav-texte" href="/connectors">Connectors</a>
+      <a class="nav-texte" href="/method">Method</a>
+      <a class="cta" href="/analyze">Analyze<span class="cta-plus">&nbsp;my run</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" class="cadre accueil">
+  <section class="scene" aria-labelledby="accroche">
+    <div class="scene-texte">
+      <h1 id="accroche" class="entree" style="--i:0">Your trail index, from a single run.</h1>
+      <p class="appel entree" style="--i:1">Drop your last run. Seconds later you know what it was worth on that course, in that weather.</p>
+      <div class="entree" style="--i:2">
+        <label class="depot-fin" id="depot" for="champ-fichier">
+          <span class="depot-titre">Drop a file</span>
+          <span class="depot-aide">FIT, GPX or TCX</span>
+          <span class="bouton-choisir">Choose a file</span>
+          <input type="file" id="champ-fichier" accept=".gpx,.fit,.tcx,application/gpx+xml,application/octet-stream,text/xml,application/xml">
+        </label>
+        <p class="depot-erreur" id="depot-erreur" role="alert" hidden></p>
+      </div>
+      <div class="sources entree" style="--i:3">
+        <p class="sources-tete"><span class="libelle">Or bring it from</span><a class="autres" href="/connectors">All connectors</a></p>
+        <ul class="logos" aria-label="Other ways to bring a run">
+          <li><a class="puce strava" href="/connectors?via=strava"><span class="lm lm-strava-pile"><img src="/assets/logos/strava-compatible-stack-orange.svg" alt="Compatible with Strava" width="73" height="25"></span><span class="tag-beta">Beta</span></a></li>
+          <li><a class="puce" href="/connectors?via=coros"><span class="lm lm-coros"><span class="an-co-marque">COROS</span></span></a></li>
+          <li><a class="puce" href="/connectors?via=garmin"><span class="lm lm-garmin"><span class="an-co-marque">Garmin</span></span></a></li>
+          <li><a class="puce" href="/connectors?via=claude"><span class="lm lm-claude"><span class="an-co-marque">Claude</span></span></a></li>
+          <li><a class="puce" href="/connectors?via=chatgpt"><span class="lm lm-chatgpt"><span class="an-co-marque">ChatGPT</span></span></a></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="scene-carte" aria-label="Example of a scored run">
+      <div class="carte-fond" id="carte-exemple"></div>
+      <figcaption class="bandeau-score" id="score-exemple">
+        <div class="bandeau-chiffre">
+          <p class="petit"><span class="lib-aide" data-bulle-pour="indextrail">Index</span></p>
+          <p class="grand"><span class="compteur" id="ex-index" data-compteur>604</span><span class="marge" id="ex-marge">&plusmn; 23</span></p>
+        </div>
+        <div class="bandeau-k">
+          <p class="jauge-titre" id="ex-titre-k"><span class="lib-aide" data-bulle-pour="difficulty">Difficulty</span></p>
+          <div class="echelle-k" id="ex-echelle" hidden>
+            <div class="haut"><span class="valeur" id="ex-k-val"></span></div>
+            <div class="rail"><span class="pin" id="ex-pin"></span></div>
+            <div class="bornes"><span>easier</span><span>harder course</span></div>
+          </div>
+          <div class="jauge-exigence" id="ex-exigence" hidden></div>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre pied-cadre">
+    <a class="pied-marque" href="/"><img src="/logo-sombre.svg" alt="IndexTrail" width="121" height="24"></a>
+    <p class="pied-texte">A performance index for trail runs. Beta.</p>
+    <nav aria-label="Footer">
+      <a href="/analyze">Analyze</a>
+      <a href="/connectors">Connectors</a>
+      <a href="/method">Method</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/legal">Legal notice</a>
+    </nav>
+    <img class="pied-strava" src="/assets/logos/strava-compatible-white.svg" alt="Compatible with Strava" width="164" height="14">
+  </div>
+</footer>
+<script src="/assets/vendor/leaflet/leaflet.js"></script>
+<script type="module" src="/assets/landing.js?v=demand_0912"></script>
+</body>
+</html>
