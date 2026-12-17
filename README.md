@@ -95,4 +95,4 @@ race organiser; "in the style of the UTMB Index" describes the scale, not a part
 
 ## License
 
-To be chosen before the repository is made public.
+GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later), see [LICENSE](LICENSE). If you run a modified version as a public service, you must share its source.

@@ -3,6 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
+license = "AGPL-3.0-or-later"
 name = "indextrail"
 version = "0.1.0"
 description = "GPX track and the day's conditions -> trail difficulty k; score = k x speed"
